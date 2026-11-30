@@ -1,5 +1,7 @@
 # Clasificación y contención
 
+<img class="page-banner" src="/img/contencion.webp" alt="Equipo comprometido aislado en cuarentena">
+
 ## Clasificación por severidad
 
 | Nivel | Ejemplo | Tiempo de respuesta |

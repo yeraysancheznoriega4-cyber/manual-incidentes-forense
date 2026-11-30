@@ -1,5 +1,7 @@
 # Ciclo de respuesta ante incidentes
 
+<img class="page-banner" src="/img/soc.webp" alt="Centro de operaciones de seguridad">
+
 Un **incidente de seguridad** es cualquier evento que compromete la confidencialidad, integridad o disponibilidad de un sistema: un ransomware, una cuenta robada, una fuga de datos o un servidor caído por un ataque DoS. El marco de referencia más usado es la guía **NIST SP 800-61**, que divide la gestión en cuatro fases.
 
 ![Ciclo de respuesta NIST](/capturas/ciclo-nist.png)
