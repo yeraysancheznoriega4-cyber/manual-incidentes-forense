@@ -26,7 +26,8 @@
 
 /* ===== Portada ===== */
 .VPHero .name { letter-spacing: -.02em; }
-.VPHero .image-src { max-width: 340px; max-height: 340px; filter: drop-shadow(0 20px 40px rgba(34,211,238,.25)); animation: flotar 6s ease-in-out infinite; }
+.VPHero .image-src { filter: drop-shadow(0 20px 40px rgba(34,211,238,.25)); animation: flotar 6s ease-in-out infinite; }
+@media (min-width: 960px) { .VPHero .image-src { max-width: 340px; max-height: 340px; } }
 @keyframes flotar { 50% { transform: translate(-50%, -54%); } }
 @media (prefers-reduced-motion: reduce) { .VPHero .image-src { animation: none; } }
 .VPFeature { transition: transform .2s, border-color .2s, box-shadow .2s; border: 1px solid var(--vp-c-divider) !important; }
