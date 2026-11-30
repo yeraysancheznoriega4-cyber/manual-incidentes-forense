@@ -1,0 +1,44 @@
+name: Importar ilustraciones (Higgsfield)
+
+on:
+  push:
+    paths: ['.github/workflows/importar-imagenes.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - name: Descargar y convertir a WebP
+        run: |
+          mkdir -p docs/public/img
+          B=https://d8j0ntlcm91z4.cloudfront.net/user_3Mp2kxnTQkO9w52M9gxthNICrM5
+          curl -fsSL -o /tmp/hero.png        $B/hf_20261130_101234_fb0284e0-0b3f-405e-9abe-2c4718393c95.png
+          curl -fsSL -o /tmp/soc.png         $B/hf_20261130_101229_b6b8d0cb-7a3d-4cae-9acd-3836a6f3aac7.png
+          curl -fsSL -o /tmp/contencion.png  $B/hf_20261130_101234_df56508d-714c-44b3-bfe2-d081c1fbeebd.png
+          curl -fsSL -o /tmp/adquisicion.png $B/hf_20261130_101238_76f89842-1a1c-42ed-a016-fa3a18be557f.png
+          curl -fsSL -o /tmp/memoria.png     $B/hf_20261130_101231_7818d098-e2d0-41c4-9696-4b09b70d3772.png
+          python - <<'PY'
+          from PIL import Image
+          for n in ['hero','soc','contencion','adquisicion','memoria']:
+              im = Image.open(f'/tmp/{n}.png')
+              im.thumbnail((640, 640) if n == 'hero' else (1600, 1600))
+              im.save(f'docs/public/img/{n}.webp', 'WEBP', quality=82, method=6)
+              print(n, im.size)
+          PY
+          ls -la docs/public/img
+      - name: Guardar en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/public/img
+          git diff --cached --quiet || git commit -m "Ilustraciones generadas con Higgsfield"
+          git push
