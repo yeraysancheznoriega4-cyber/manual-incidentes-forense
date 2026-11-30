@@ -6,7 +6,14 @@ export default defineConfig({
   description: 'Manual de respuesta ante incidentes e informática forense',
   base: '/manual-incidentes-forense/',
   lastUpdated: true,
+  appearance: 'dark',
+  head: [
+    ['link', { rel: 'icon', href: '/manual-incidentes-forense/img/hero.webp' }],
+    ['meta', { name: 'theme-color', content: '#0b1220' }]
+  ],
   themeConfig: {
+    logo: '/img/hero.webp',
+    search: { provider: 'local' },
     nav: [
       { text: 'Inicio', link: '/' },
       { text: 'Respuesta a incidentes', link: '/respuesta/ciclo-respuesta' },
