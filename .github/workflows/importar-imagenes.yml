@@ -18,6 +18,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install pillow
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
       - name: Descargar y convertir
         run: |
           mkdir -p docs/public/img docs/public/film
