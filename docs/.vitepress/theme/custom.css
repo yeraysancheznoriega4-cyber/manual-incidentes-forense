@@ -1,10 +1,75 @@
+/* ===== Paleta ===== */
+:root {
+  --vp-c-brand-1: #0891b2;
+  --vp-c-brand-2: #0e7490;
+  --vp-c-brand-3: #0891b2;
+  --vp-c-brand-soft: rgba(8, 145, 178, .14);
+  --accent-violet: #8b5cf6;
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #22d3ee 10%, #8b5cf6 90%);
+  --vp-home-hero-image-background-image: linear-gradient(135deg, rgba(34,211,238,.55), rgba(139,92,246,.55));
+  --vp-home-hero-image-filter: blur(72px);
+  --vp-font-family-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+}
+.dark {
+  --vp-c-bg: #0b1220;
+  --vp-c-bg-alt: #0f172a;
+  --vp-c-bg-elv: #111a2e;
+  --vp-c-bg-soft: #131d33;
+  --vp-c-divider: #1e293b;
+  --vp-c-brand-1: #22d3ee;
+  --vp-c-brand-2: #67e8f9;
+  --vp-c-brand-3: #0891b2;
+  --vp-c-brand-soft: rgba(34, 211, 238, .14);
+  --vp-code-block-bg: #0a101c;
+}
+
+/* ===== Portada ===== */
+.VPHero .name { letter-spacing: -.02em; }
+.VPHero .image-src { max-width: 340px; max-height: 340px; filter: drop-shadow(0 20px 40px rgba(34,211,238,.25)); animation: flotar 6s ease-in-out infinite; }
+@keyframes flotar { 50% { transform: translate(-50%, -54%); } }
+@media (prefers-reduced-motion: reduce) { .VPHero .image-src { animation: none; } }
+.VPFeature { transition: transform .2s, border-color .2s, box-shadow .2s; border: 1px solid var(--vp-c-divider) !important; }
+.VPFeature:hover { transform: translateY(-4px); border-color: var(--vp-c-brand-1) !important; box-shadow: 0 10px 30px rgba(34,211,238,.12); }
+.VPFeature .icon { background: var(--vp-c-brand-soft) !important; }
+
+.home-banner { position: relative; max-width: 1152px; margin: 3rem auto 4rem; padding: 0 24px; }
+.home-banner img { width: 100%; border-radius: 16px; display: block; border: 1px solid var(--vp-c-divider); }
+.home-banner-text { position: absolute; left: 48px; bottom: 24px; max-width: 520px; padding: 18px 22px; border-radius: 12px;
+  background: rgba(11,18,32,.78); backdrop-filter: blur(8px); border: 1px solid rgba(34,211,238,.25); }
+.home-banner-text h2 { margin: 0 0 6px; font-size: 1.4rem; font-weight: 700; color: #e2e8f0; border: 0; padding: 0; }
+.home-banner-text p { margin: 0; color: #cbd5e1; line-height: 1.6; font-size: .95rem; }
+@media (max-width: 760px) { .home-banner-text { position: static; margin-top: 12px; max-width: none; } }
+
+/* ===== Páginas ===== */
+.page-banner { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: 14px; margin: .5rem 0 1.5rem;
+  border: 1px solid var(--vp-c-divider); box-shadow: 0 12px 40px rgba(0,0,0,.25); }
+.vp-doc h1 { background: linear-gradient(120deg, #22d3ee, #8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.vp-doc h2 { border-top: 0; padding-top: 0; margin-top: 2.5rem; }
+.vp-doc h2::before { content: ''; display: inline-block; width: 6px; height: 1.1em; margin-right: 10px; vertical-align: -3px;
+  border-radius: 3px; background: linear-gradient(#22d3ee, #8b5cf6); }
+.vp-doc img:not(.page-banner) { border-radius: 10px; }
+
+.vp-doc table { display: table; width: 100%; border-radius: 10px; overflow: hidden; }
+.vp-doc th { background: var(--vp-c-brand-soft); color: var(--vp-c-brand-1); text-transform: uppercase; font-size: .78rem; letter-spacing: .05em; }
+.vp-doc tr:hover td { background: var(--vp-c-bg-soft); }
+
+.vp-doc div[class*='language-'] { border: 1px solid var(--vp-c-divider); }
+.custom-block { border-radius: 10px; border-left-width: 4px; }
+
+/* ===== Dos columnas (requisito: 1fr 2fr) ===== */
 .dos-columnas {
   display: grid;
   grid-template-columns: 1fr 2fr;
-  gap: 1.5rem;
+  gap: 1.75rem;
   align-items: center;
-  margin: 1.5rem 0;
+  margin: 2rem 0;
+  padding: 1.25rem;
+  border-radius: 14px;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
 }
-.dos-columnas img { border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
-.dos-columnas h3 { margin-top: 0; }
+.dos-columnas img { border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.35); transition: transform .25s; }
+.dos-columnas img:hover { transform: scale(1.03); }
+.dos-columnas h3 { margin-top: 0; color: var(--vp-c-brand-1); }
 @media (max-width: 640px) { .dos-columnas { grid-template-columns: 1fr; } }
