@@ -1,5 +1,7 @@
 # Adquisición de evidencias
 
+<img class="page-banner" src="/img/adquisicion.webp" alt="Clonado forense con bloqueador de escritura">
+
 La informática forense busca obtener evidencias digitales de forma que sean **íntegras, reproducibles y admisibles**. La norma de referencia en España es la **UNE 71506** y, a nivel internacional, la **RFC 3227** y la ISO/IEC 27037.
 
 ## Orden de volatilidad (RFC 3227)

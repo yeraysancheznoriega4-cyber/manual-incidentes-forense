@@ -1,5 +1,7 @@
 # Análisis de memoria
 
+<img class="page-banner" src="/img/memoria.webp" alt="Análisis de un módulo de memoria RAM">
+
 La RAM contiene lo que no está en el disco: procesos en ejecución, conexiones activas, contraseñas en claro, claves de cifrado y malware *fileless*.
 
 ## Captura de memoria
